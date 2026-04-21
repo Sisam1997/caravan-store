@@ -1,0 +1,21 @@
+Client delivery package structure
+
+Caravan-Commerce-Production-Client-Delivery/
+├── app/
+├── lib/
+├── prisma/
+├── public/
+├── .env.example
+├── .gitignore
+├── middleware.ts
+├── next.config.ts
+├── package.json
+├── README_DEPLOY.md
+├── DEPLOYMENT_NOTES_CLIENT.md
+└── START_HERE.txt
+
+Notes:
+- .env.local is intentionally NOT included.
+- node_modules is intentionally NOT included.
+- .next is intentionally NOT included.
+- public/prototype.html keeps the current storefront/admin interface path.

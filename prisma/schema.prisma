@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id           String   @id @default(cuid())
+  productId    String   @unique
+  name         String
+  category     String
+  imageUrl     String
+  numericPrice Float
+  stock        Int
+  likes        Int      @default(0)
+  sold         Int      @default(0)
+  isNew        Boolean  @default(true)
+  size         String?
+  feature      String?
+  weight       String?
+  color        String?
+  description  String?
+  source       String   @default("admin")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  orderId       String      @unique
+  customerName  String
+  phone         String
+  email         String
+  address       String
+  city          String
+  paymentMethod String
+  paymentStatus String
+  status        String
+  total         Float
+  subtotal      Float
+  shipping      Float
+  quantity      Int
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  items         OrderItem[]
+}
+
+model OrderItem {
+  id         String @id @default(cuid())
+  orderId    String
+  productRef String
+  name       String
+  category   String
+  priceLabel String
+  quantity   Int
+
+  order      Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model PaymentSettings {
+  id                 String   @id @default(cuid())
+  mode               String   @default("sandbox")
+  merchantName       String   @default("CARAVAN")
+  publicKey          String?
+  verifyUrl          String?
+  enableEsewa        Boolean  @default(true)
+  enableKhalti       Boolean  @default(true)
+  enableFonepay      Boolean  @default(true)
+  enableImepay       Boolean  @default(true)
+  enableBankTransfer Boolean  @default(true)
+  enableCod          Boolean  @default(true)
+  bankAccountName    String?
+  bankAccountNumber  String?
+  bankName           String?
+  bankBranch         String?
+  updatedAt          DateTime @updatedAt
+}

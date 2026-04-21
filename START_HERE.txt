@@ -1,0 +1,24 @@
+CARAVAN COMMERCE - CLIENT DELIVERY
+==================================
+
+This package keeps the existing website interface and admin interface intact.
+No visual redesign was applied in this delivery bundle.
+
+Open these files first:
+1. README_DEPLOY.md
+2. .env.example
+3. public/prototype.html
+
+Quick start:
+- Copy .env.example to .env.local
+- Fill the required credentials
+- Run: npm install
+- Run: npx prisma generate
+- Run: npx prisma db push
+- Run: npm run dev
+
+For deployment:
+- Push to GitHub
+- Import to Vercel
+- Add the same environment variables in Vercel
+- Redeploy
